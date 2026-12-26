@@ -31,8 +31,35 @@ The data model must support checking for an active loan by equipment ID. The bri
 
 **Acceptance check.** Given `guide/start.md` links to `../map.md` and the target is missing, the tool reports the source and target, exits with code `1`, and leaves the files unchanged. After the author creates `map.md`, the same check exits with code `0` if all other links resolve.
 
-**Architecture.** The tool reads the supplied files, resolves each relative path from the containing file's directory, and prints missing targets. It needs no network access.
+### 5. Architecture
 
-**Database Schema.** The tool reads files for one run and discards the results on exit. There is no persistent database.
+The checker reads the supplied Markdown files, resolves each local link relative to its source file, and checks the target on disk. It needs no network access.
 
-**Tech Stack.** A command-line runtime with local file access is required. The implementation language remains open.
+```mermaid
+flowchart LR
+    Author -->|Markdown paths| Checker[Link checker]
+    Checker -->|Read sources and check targets| Disk[Local filesystem]
+    Disk -->|File contents and path status| Checker
+    Checker -->|Missing links and exit code| Terminal
+```
+
+### 6. Database Schema
+
+Each check uses the current files on disk. The checker holds the source path and target in memory only for the current run. It prints missing links and discards the results on exit, so it needs no database.
+
+```mermaid
+flowchart LR
+    Link[Source path and relative link] --> Path[Resolved target path]
+    Path -->|Missing| Report[Print source and missing target]
+    Path -->|Exists| Done[Discard temporary values]
+    Report --> Done
+```
+
+### 7. Tech Stack
+
+A command-line runtime with local file access is required. The implementation language remains open.
+
+#### Implementation Principles
+
+- Resolve relative links against the source file's directory, even when the author runs the checker from another directory.
+- Check targets locally. Leave the source files unchanged and write no results to disk.

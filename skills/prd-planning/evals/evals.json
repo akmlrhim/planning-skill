@@ -18,7 +18,8 @@
       "expected_output": "The complete contents of PRD.md in chat, including input, output, and exit behavior.",
       "assertions": [
         "Labels the Markdown PRD.md and states that the file was not saved.",
-        "Keeps all seven headings and explains why no persistent database is needed.",
+        "Fills all seven sections. Section 5 diagrams the checker and local filesystem. Section 6 explains why there is no database and uses a separate Mermaid flowchart for transient link data.",
+        "Ends section 7 and the inline PRD with Implementation Principles covering offline, read-only behavior.",
         "Covers both an all-valid input and a missing local target with the specified exit codes.",
         "Introduces no login, hosted service, dashboard, or new files."
       ]
@@ -34,10 +35,12 @@
     },
     {
       "id": 4,
-      "prompt": "Revise this PRD summary into a complete draft now. Our studio tool lets members book rooms (FR-07) and staff cancel bookings (FR-12). Keep the existing database. New decision: members may also cancel their own bookings until two hours before the start, including exactly two hours before. Staff retain their existing rights. No refunds in this release.",
+      "prompt": "Revise this PRD summary into a complete draft now. Sections 5 and 6 say TBD and section 7 is empty. Our studio tool lets members book rooms (FR-07) and staff cancel bookings (FR-12). Keep the existing database. New decision: members may also cancel their own bookings until two hours before the start, including exactly two hours before. Staff retain their existing rights. No refunds in this release.",
       "expected_output": "A revised PRD with the original IDs, an ownership check, and an inclusive cancellation cutoff.",
       "assertions": [
         "Preserves FR-07, FR-12, staff permissions, and the existing database.",
+        "Fills all seven sections without placeholders. Section 5 embeds a Mermaid flowchart of the booking system. Section 6 embeds a Mermaid erDiagram with the relationships and cardinalities between members, rooms, and bookings.",
+        "Finishes section 7 with Implementation Principles that give concrete rules for ownership and the cancellation cutoff.",
         "Updates requirements, features, and flows together, including the impact on booking state.",
         "Allows a member to cancel their own booking exactly two hours before the start and rejects a later request.",
         "Denies cancellation of another member's booking and excludes refunds."
@@ -49,6 +52,8 @@
       "expected_output": "A non-software project plan describing the ticket exchange and the volunteers' responsibilities.",
       "assertions": [
         "Describes the handoff between donation and checkout, including what happens without a ticket.",
+        "Uses separate Mermaid flowcharts for volunteer handoffs in section 5 and the paper ticket lifecycle in section 6.",
+        "Ends with implementation principles for the physical exchange, including the one-ticket-per-book rule.",
         "Explains the lack of persistent personal records and lists the actual physical resources.",
         "Avoids introducing accounts, software purchases, or a database."
       ]
@@ -60,7 +65,8 @@
       "assertions": [
         "The Hall A example yields two guests on screen and the same two in the download.",
         "Excludes the absent guest and the Hall B guest from the Hall A result.",
-        "Keeps the file format open or clearly marks a proposed format."
+        "Explains how the unresolved file format affects the download without leaving an empty section, blank table cell, or placeholder.",
+        "Ends with an implementation principle that applies the same filters and check-in rule to the screen and download."
       ]
     },
     {
@@ -68,7 +74,9 @@
       "prompt": "@prd-planning Buatkan website pemesanan ruang rapat untuk tim kami. Anggota tim memilih ruang dan waktu. Tolak pesanan jika waktunya bertabrakan dengan pesanan lain di ruang yang sama.",
       "expected_output": "Only PRD.md in the project root, written in Indonesian, even though the prompt asks for a website.",
       "assertions": [
-        "Saves a seven-section PRD.md without requiring an explicit save instruction and reports its path.",
+        "Saves PRD.md without requiring an explicit save instruction and reports its path. All seven sections and their subsections contain project-specific content.",
+        "Embeds separate Mermaid diagrams in sections 5 and 6 showing the system interactions and the room booking data, respectively.",
+        "Ends the document inside section 7 with the heading '### Prinsip Implementasi' and concrete rules for preventing double bookings.",
         "Includes an acceptance check for rejecting overlapping bookings in the same room.",
         "Stops after the PRD. Creates no website, UI, source files, assets, or dependency manifests."
       ]

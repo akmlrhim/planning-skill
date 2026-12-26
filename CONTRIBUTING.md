@@ -24,4 +24,12 @@ Test the [install instructions](docs/agents.md) in separate temporary projects. 
 
 For each case in [evals.json](skills/prd-planning/evals/evals.json), load the skill in a fresh session and send only `prompt`. Compare the result with `expected_output` and each item in `assertions`. Record the case ID and any failure. Rerun failed cases after changes.
 
-For full PRDs, also check the seven headings in order, trace a requirement through its feature and flow, and verify that the document distinguishes agreed constraints from proposals. A request missing the project itself should receive a short clarification. Format validation does not evaluate these responses.
+For every full PRD, including revisions and read-only drafts, also check:
+
+- All seven sections appear in order. Every heading and table cell has project-specific content. No template prompts, sample labels, or placeholders remain.
+- Section 5 contains a Mermaid flowchart of the actors and components. Section 6 contains a separate Mermaid ER diagram or, without a database, a flowchart of the data or records.
+- Render both diagrams and compare their names, handoffs, and relationships with the text and tables.
+- Section 7 ends the PRD with a populated `Implementation Principles` subsection (`Prinsip Implementasi` in Indonesian). Its final bullets give checkable rules for the project.
+- Trace a requirement through its feature and flow. Check that the document distinguishes agreed constraints from proposals.
+
+A request missing the project itself should receive a short clarification. Format validation does not evaluate these responses.

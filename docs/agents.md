@@ -66,7 +66,9 @@ Open the target project. Type the shortcut in the agent's **chat input**, select
 /prd-planning Build a meeting room booking website for our team. Prevent double bookings.
 ```
 
-Both prompts produce only `PRD.md` in the project root, with seven sections and an acceptance check for overlapping bookings. The agent stops there. To build the website, send a separate request without the skill. If the agent cannot write files, it returns the contents of `PRD.md` in chat and tells you the file was not saved.
+Both prompts produce only `PRD.md` in the project root. Check that all seven sections are filled and that the acceptance criteria cover overlapping bookings. Section 5 diagrams the booking flow through the system. Section 6 diagrams how rooms and bookings relate. Section 7 ends the document with implementation principles, such as checking availability again before confirming a booking.
+
+To build the website, send a separate request without the skill. If the agent cannot write files, it returns the contents of `PRD.md` in chat and tells you the file was not saved.
 
 ## OpenCode slash shortcut
 

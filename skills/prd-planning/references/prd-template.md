@@ -14,7 +14,7 @@
 
 - {Observable outcome, how to check it, and any agreed target or time window.}
 
-**Assumptions and open questions.** {Label each assumption. List only unresolved decisions that affect the plan and explain what each would change. Omit this paragraph if none remain.}
+**Assumptions and open questions.** {Label each assumption. Explain what each unresolved decision would change. If none remain, summarize the confirmed scope.}
 
 ## 2. Requirements
 
@@ -58,13 +58,33 @@
 
 {Explain how the parts work together, what already exists, and where responsibility or data changes hands.}
 
+{Required: replace this example with a Mermaid flowchart of the project's actors, components, and handoffs.}
+
+```mermaid
+flowchart LR
+    Member[Team member] -->|Room and time| Service[Booking service]
+    Service -->|Check availability| Calendar[Room calendar]
+    Calendar -->|Free or occupied| Service
+    Service -->|Confirmation or conflict| Member
+```
+
 | Component or participant | Responsibility            | Inputs, outputs, and dependencies             |
 | ------------------------ | ------------------------- | --------------------------------------------- |
 | {Name}                   | {What it owns or decides} | {What it receives and passes on, and to whom} |
 
-**Critical sequence.** {Trace one important flow across components. Include relevant access checks, failure handling, external services, and deployment constraints. Add a sequence diagram if useful.}
+**Critical sequence.** {Trace one important flow across the components in the diagram. Include relevant access checks, failure handling, external services, and deployment constraints.}
 
 ## 6. Database Schema
+
+{Required: explain how the project organizes its data. Replace this example with a Mermaid erDiagram using the actual entities, relationships, and cardinalities. For a single entity, include its fields.}
+
+```mermaid
+erDiagram
+    ROOM ||--o{ BOOKING : receives
+    MEMBER ||--o{ BOOKING : makes
+```
+
+{Without a database, explain why and replace the ER diagram with a required Mermaid flowchart showing where inputs come from, how they change, and what is kept or discarded.}
 
 ### {Entity or record name}
 
@@ -74,7 +94,7 @@
 | ------ | ------------------------------------------------------ | ----------------- |
 | {Name} | {Type, key, required or optional, uniqueness, default} | {Meaning and use} |
 
-{Repeat for each entity. For other storage models, describe the actual records or file formats. If nothing persists, state why and omit the tables.}
+{Repeat for each entity. For projects without a database, adapt the table to the files, temporary values, or physical records in the diagram.}
 
 **Design notes.** {Identify relationships, source of truth, derived values, and any necessary initial data, indexes, or retention rules.}
 
@@ -86,6 +106,9 @@
 | ------- | --------------------------- | ---------------------- | -------------------------------------------- |
 | {Layer} | {Name and version if known} | {Project-specific use} | {Existing, required, proposed, or undecided} |
 
-**Implementation principles**
+### Implementation Principles
 
-- {What must be reused, which decisions are fixed, and what rule keeps the work consistent?}
+{End the PRD here. Use "Prinsip Implementasi" for this heading in Indonesian. Replace the prompts below with checkable rules specific to this project.}
+
+- {What existing component, resource, or process must be reused, and for which action?}
+- {What behavior must stay consistent across steps, outputs, or failure cases, and how can it be verified?}

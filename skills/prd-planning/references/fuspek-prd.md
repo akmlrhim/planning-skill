@@ -230,7 +230,7 @@ Brief menetapkan Starter Next JS v0.1.0 dari NgodingPakeAI sebagai fondasi. Pili
 | Autentikasi | Modul bawaan template | Sesi pemilik | Gunakan kembali |
 | Deployment | Docker Compose | Container aplikasi dan PostgreSQL | Gunakan kembali |
 
-**Prinsip implementasi**
+### Prinsip Implementasi
 
 - Pertahankan stack dan login bawaan. Tambahkan tabel serta data awal melalui mekanisme migrasi dan seed proyek.
 - Gunakan satu definisi filter dan perhitungan untuk tampilan laporan dan file CSV. Buat file di server setelah memeriksa sesi pemilik.

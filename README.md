@@ -4,7 +4,12 @@
 
 Even if you ask it to build a website or app, the skill stops after saving `PRD.md`. To start implementation, send a separate request without invoking `prd-planning`.
 
-The [template](skills/prd-planning/references/prd-template.md) covers Overview, Requirements, Core Features, User Flow, Architecture, Database Schema, and Tech Stack. The [Fuspek example](skills/prd-planning/references/fuspek-prd.md) shows a complete PRD in Indonesian. Your own brief determines the language, scope, and technology choices.
+The skill fills all seven sections of the [template](skills/prd-planning/references/prd-template.md) and embeds two required Mermaid diagrams in `PRD.md`:
+
+- **5. Architecture:** A flowchart shows how users and components interact.
+- **6. Database Schema:** An entity-relationship diagram shows how records relate. For projects without a database, a flowchart shows how data or physical records are used and what gets kept.
+
+Every PRD ends with **Implementation Principles** (**Prinsip Implementasi** in Indonesian) under **7. Tech Stack**. The [Fuspek example](skills/prd-planning/references/fuspek-prd.md) shows one such rule: the report and CSV export must use the same filters and calculations.
 
 ## Install and use in chat
 
