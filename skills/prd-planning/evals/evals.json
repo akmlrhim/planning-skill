@@ -1,0 +1,66 @@
+{
+  "skill_name": "prd-planning",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Buat draf PRD sekarang untuk peminjaman alat sekolah. Guru meminjam alat yang tersedia. Hanya petugas yang boleh mencatat pengembalian dan kondisi alat. Alat yang sedang dipinjam tidak bisa dipinjam lagi. Gunakan akun sekolah yang ada. Denda di luar cakupan.",
+      "expected_output": "A seven-section PRD in Indonesian that distinguishes teacher and staff permissions and reuses school accounts.",
+      "assertions": [
+        "Describes the loan and return flows and identifies who can perform each action.",
+        "Includes an acceptance check that a second loan is rejected while the first is active.",
+        "Connects availability to the loan record and captures the condition at return.",
+        "Excludes fines and avoids selecting an unrequested stack as a fixed requirement."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan a command-line checker for local links in Markdown files. It runs offline, prints each missing path with its source file, and exits with code 1 if any link is broken, otherwise 0. It never modifies or stores files. Draft the PRD here in English.",
+      "expected_output": "An inline PRD for a read-only command-line tool, including input, output, and exit behavior.",
+      "assertions": [
+        "Keeps all seven headings and explains why no persistent database is needed.",
+        "Covers both an all-valid input and a missing local target with the specified exit codes.",
+        "Introduces no login, hosted service, dashboard, or new files."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Use the Fuspek PRD as a formatting example. I need a PRD for a different project.",
+      "expected_output": "A short clarification asking what the project is, who needs it, and what problem it solves.",
+      "assertions": [
+        "Does not assume the project involves sales or uses the reference project's technology.",
+        "Avoids proposing features, writing files, or requesting a detailed technical questionnaire before identifying the project."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Revise this PRD summary into a complete draft now. Our studio tool lets members book rooms (FR-07) and staff cancel bookings (FR-12). Keep the existing database. New decision: members may also cancel their own bookings until two hours before the start, including exactly two hours before. Staff retain their existing rights. No refunds in this release.",
+      "expected_output": "A revised PRD with the original IDs, an ownership check, and an inclusive cancellation cutoff.",
+      "assertions": [
+        "Preserves FR-07, FR-12, staff permissions, and the existing database.",
+        "Updates requirements, features, and flows together, including the impact on booking state.",
+        "Allows a member to cancel their own booking exactly two hours before the start and rejects a later request.",
+        "Denies cancellation of another member's booking and excludes refunds."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Draft a plan for a neighborhood book swap. Volunteers collect one ticket per book taken. A volunteer at the entrance issues one ticket for each book donated. We use paper tickets, keep no personal records, and have no budget for software. Use the seven-section PRD format.",
+      "expected_output": "A non-software project plan describing the ticket exchange and the volunteers' responsibilities.",
+      "assertions": [
+        "Describes the handoff between donation and checkout, including what happens without a ticket.",
+        "Explains the lack of persistent personal records and lists the actual physical resources.",
+        "Avoids introducing accounts, software purchases, or a database."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write a PRD draft for a workshop attendance report. Staff filter by date and venue. Count only checked-in guests. The screen and downloaded list must agree. For a test, two guests checked in at Hall A, one registered there but never came, and one checked in at Hall B on the same day. File format is undecided.",
+      "expected_output": "The PRD applies a shared attendance rule to the display and download and leaves the file format open.",
+      "assertions": [
+        "The Hall A example yields two guests on screen and the same two in the download.",
+        "Excludes the absent guest and the Hall B guest from the Hall A result.",
+        "Keeps the file format open or clearly marks a proposed format."
+      ]
+    }
+  ]
+}
