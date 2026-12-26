@@ -4,9 +4,9 @@ The [Fuspek sales dashboard](../skills/prd-planning/references/fuspek-prd.md) sh
 
 ## A school loan desk
 
-> Buat PRD untuk peminjaman alat sekolah. Guru boleh meminjam alat yang tersedia. Hanya petugas yang boleh mencatat pengembalian dan kondisi alat. Alat yang sedang dipinjam tidak bisa dipinjam lagi.
+> @prd-planning Buatkan website peminjaman alat sekolah. Guru boleh meminjam alat yang tersedia. Hanya petugas yang boleh mencatat pengembalian dan kondisi alat. Alat yang sedang dipinjam tidak bisa dipinjam lagi.
 
-An excerpt from the expected PRD:
+The agent writes only `PRD.md` in the project root and stops. The website request becomes requirements and acceptance checks like these:
 
 - **FR-01:** Guru dapat meminjam alat yang belum memiliki pinjaman aktif.
 - **FR-02:** Hanya petugas yang dapat mencatat pengembalian dan kondisi alat.

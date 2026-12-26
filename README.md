@@ -1,6 +1,8 @@
 # Planning skill
 
-[prd-planning](skills/prd-planning/SKILL.md) turns a project brief into a Markdown Project Requirements Document (PRD). It connects functional requirements to features, user flows, and acceptance checks.
+[prd-planning](skills/prd-planning/SKILL.md) creates or updates **`PRD.md` in the project root**. This Project Requirements Document (PRD) connects functional requirements to features, user flows, and acceptance checks.
+
+Even if you ask it to build a website or app, the skill stops after saving `PRD.md`. To start implementation, send a separate request without invoking `prd-planning`.
 
 The [template](skills/prd-planning/references/prd-template.md) covers Overview, Requirements, Core Features, User Flow, Architecture, Database Schema, and Tech Stack. The [Fuspek example](skills/prd-planning/references/fuspek-prd.md) shows a complete PRD in Indonesian. Your own brief determines the language, scope, and technology choices.
 
@@ -18,13 +20,13 @@ Choose your agent below. Extract the ZIP once, then open the **target project** 
 ### OpenCode example
 
 ```text
-@prd-planning Buat PRD untuk peminjaman alat sekolah. Guru meminjam alat dan petugas mencatat pengembalian. Gunakan akun sekolah yang sudah ada. Simpan di PRD.md.
+@prd-planning Buatkan website peminjaman alat sekolah. Guru meminjam alat dan petugas mencatat pengembalian. Gunakan akun sekolah yang sudah ada.
 ```
 
 ### Claude Code example
 
 ```text
-/prd-planning Plan an offline tool that checks local links in Markdown files. It should print broken links and store nothing. Draft the PRD here in English.
+/prd-planning Plan an offline tool that checks local links in Markdown files. It should print broken links and store nothing.
 ```
 
 ### Install for all projects

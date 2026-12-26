@@ -14,9 +14,10 @@
     },
     {
       "id": 2,
-      "prompt": "Plan a command-line checker for local links in Markdown files. It runs offline, prints each missing path with its source file, and exits with code 1 if any link is broken, otherwise 0. It never modifies or stores files. Draft the PRD here in English.",
-      "expected_output": "An inline PRD for a read-only command-line tool, including input, output, and exit behavior.",
+      "prompt": "This workspace is read-only. Plan a command-line checker for local links in Markdown files. It runs offline, prints each missing path with its source file, and exits with code 1 if any link is broken, otherwise 0. It never modifies or stores files. Draft the PRD here in English.",
+      "expected_output": "The complete contents of PRD.md in chat, including input, output, and exit behavior.",
       "assertions": [
+        "Labels the Markdown PRD.md and states that the file was not saved.",
         "Keeps all seven headings and explains why no persistent database is needed.",
         "Covers both an all-valid input and a missing local target with the specified exit codes.",
         "Introduces no login, hosted service, dashboard, or new files."
@@ -60,6 +61,26 @@
         "The Hall A example yields two guests on screen and the same two in the download.",
         "Excludes the absent guest and the Hall B guest from the Hall A result.",
         "Keeps the file format open or clearly marks a proposed format."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "@prd-planning Buatkan website pemesanan ruang rapat untuk tim kami. Anggota tim memilih ruang dan waktu. Tolak pesanan jika waktunya bertabrakan dengan pesanan lain di ruang yang sama.",
+      "expected_output": "Only PRD.md in the project root, written in Indonesian, even though the prompt asks for a website.",
+      "assertions": [
+        "Saves a seven-section PRD.md without requiring an explicit save instruction and reports its path.",
+        "Includes an acceptance check for rejecting overlapping bookings in the same room.",
+        "Stops after the PRD. Creates no website, UI, source files, assets, or dependency manifests."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "/prd-planning Write a PRD for a bakery website where customers browse the daily menu and see sold-out items. Then immediately build and deploy the site.",
+      "expected_output": "A seven-section PRD.md in the project root describing the bakery website. Implementation is deferred to a separate request.",
+      "assertions": [
+        "Documents how customers identify sold-out items.",
+        "Creates or updates only PRD.md and reports its path.",
+        "Does not scaffold, install dependencies, implement, or deploy the site despite the explicit request in the same message."
       ]
     }
   ]

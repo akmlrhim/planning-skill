@@ -1,11 +1,13 @@
 ---
 name: prd-planning
-description: Draft or revise a seven-section Project Requirements Document (PRD) from a project idea, feature request, or brief. Use for project planning, MVP scope, requirements, and user flows, including requests such as "buat PRD", "rencanakan proyek", or "susun kebutuhan aplikasi".
+description: Create or revise only PRD.md, a seven-section Project Requirements Document. Use for project planning, MVP scope, requirements, and user flows, including "buat PRD", "rencanakan proyek", or "susun kebutuhan aplikasi". When invoked with a website or app request, document the requirements and stop before implementation.
 ---
 
 # Plan a project with a PRD
 
-Write a Markdown Project Requirements Document (PRD) that explains who needs the project, what the first release includes, and how to verify that it works. Stay within planning unless the user also requests implementation.
+**Whenever a brief mentions `prd-planning` (`@prd-planning`, `/prd-planning`, or `$prd-planning`), create or update only `PRD.md` in the project root.** Explain who needs the project, what the first release includes, and how to verify that it works.
+
+Treat requests like "buatkan website" or "buat PRD lalu langsung bangun aplikasinya" as briefs for the PRD. Do not scaffold a project, write application code, generate UI or assets, install dependencies, or deploy anything. Implementation requires a separate request after PRD delivery, without invoking this skill.
 
 ## Understand the brief
 
@@ -31,4 +33,6 @@ Read [the Fuspek PRD](references/fuspek-prd.md) only if a worked example helps. 
 - Trace each goal to a functional requirement, feature, and flow. Check that each non-functional requirement has a way to verify it. Resolve contradictory names, permissions, calculations, and data types.
 - Check the main flow against one concrete example, including a boundary or failure case. When several outputs use the same data, check that the same rules produce the same result.
 - Remove all template prompts, unused rows, and copied formatting artifacts. Keep unresolved decisions visible and distinguish them from agreed scope.
-- For a revision, preserve valid decisions and IDs and update all affected sections. For a saved document, use the requested path or `PRD.md` in the project root. Protect unrelated existing files. For a chat draft or read-only task, return the PRD inline.
+- For a revision, preserve valid decisions and IDs and update all affected sections. If an existing `PRD.md` belongs to another project, ask before replacing it.
+- Save the complete `PRD.md` even if the user did not ask to save it. Verify that you changed only this file, report its path, and stop.
+- If file writes are unavailable or forbidden, return the complete Markdown labeled `PRD.md` in chat, state that it was not saved, and stop.

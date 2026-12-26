@@ -57,16 +57,16 @@ Open the target project. Type the shortcut in the agent's **chat input**, select
 **OpenCode**
 
 ```text
-@prd-planning Plan a meeting room booking tool for our team. Prevent double bookings. Draft the PRD in chat.
+@prd-planning Buatkan website pemesanan ruang rapat untuk tim kami. Cegah pemesanan ganda.
 ```
 
 **Claude Code**
 
 ```text
-/prd-planning Plan a meeting room booking tool for our team. Prevent double bookings. Draft the PRD in chat.
+/prd-planning Build a meeting room booking website for our team. Prevent double bookings.
 ```
 
-Expect a seven-section PRD with an acceptance check for overlapping bookings. To save the document instead, end your prompt with `Save the result to PRD.md.`
+Both prompts produce only `PRD.md` in the project root, with seven sections and an acceptance check for overlapping bookings. The agent stops there. To build the website, send a separate request without the skill. If the agent cannot write files, it returns the contents of `PRD.md` in chat and tells you the file was not saved.
 
 ## OpenCode slash shortcut
 
@@ -75,7 +75,7 @@ Expect a seven-section PRD with an acceptance check for overlapping bookings. To
 After installing the skill, create `.opencode/commands/prd-planning.md` in the **target project** with this content:
 
 ```md
-Load the `prd-planning` skill and follow it for this brief:
+Load the `prd-planning` skill. Use the brief below to create or update only `PRD.md` in the project root. Stop before implementation.
 
 $ARGUMENTS
 ```
